@@ -1,50 +1,37 @@
-document.getElementById('year').textContent = new Date().getFullYear();
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
 
 const navToggle = document.getElementById('navToggle');
 const mainNav = document.getElementById('mainNav');
 
-navToggle.addEventListener('click', () => {
-  const open = mainNav.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(open));
-});
-
-mainNav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
+if (navToggle && mainNav) {
+  navToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
   });
-});
+
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 const header = document.getElementById('siteHeader');
-window.addEventListener('scroll', () => {
-  header.style.boxShadow = window.scrollY > 10 ? '0 1px 0 rgba(0,0,0,.3)' : 'none';
-});
-
-const hero = document.getElementById('top');
-const heroAmbient = document.getElementById('heroAmbient');
-
-if (hero && heroAmbient && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let ambientFrame = null;
-
-  const updateAmbientPosition = (event) => {
-    if (ambientFrame) cancelAnimationFrame(ambientFrame);
-    ambientFrame = requestAnimationFrame(() => {
-      const bounds = hero.getBoundingClientRect();
-      const xRatio = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const yRatio = (event.clientY - bounds.top) / bounds.height - 0.5;
-
-      hero.style.setProperty('--ambient-x', `${xRatio * 22}px`);
-      hero.style.setProperty('--ambient-y', `${yRatio * 16}px`);
-      hero.style.setProperty('--ambient-tilt', `${xRatio * 1.4}deg`);
-    });
-  };
-
-  hero.addEventListener('pointermove', updateAmbientPosition, { passive: true });
-  hero.addEventListener('pointerleave', () => {
-    hero.style.setProperty('--ambient-x', '0px');
-    hero.style.setProperty('--ambient-y', '0px');
-    hero.style.setProperty('--ambient-tilt', '0deg');
+if (header) {
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 10 ? '0 1px 0 rgba(0,0,0,.3)' : 'none';
   });
+}
+
+// בטלפון: הכפתור הקבוע מופיע רק אחרי שהכפתור שבראש הדף יצא מהמסך
+const mobileWa = document.querySelector('.mobile-wa');
+const heroCta = document.querySelector('.hero .btn-primary');
+if (mobileWa && heroCta && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    mobileWa.classList.toggle('is-hidden', entry.isIntersecting);
+  }).observe(heroCta);
 }
 
 const portfolioRail = document.getElementById('portfolioRail');
