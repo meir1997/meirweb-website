@@ -27,6 +27,9 @@ button, a { touch-action: manipulation; }
 .skip-link:focus { transform: none; }
 :focus-visible { outline: 3px solid #f59e0b; outline-offset: 4px; }
 
+.demo-bar { padding: 7px 20px; color: #fff; background: var(--ink); font-size: 14px; line-height: 1.45; text-align: center; }
+.demo-bar strong { margin-inline-end: 6px; color: #ffd08a; }
+
 .site-header { position: sticky; z-index: 1000; top: 0; height: 82px; display: flex; align-items: center; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(15,118,110,.12); backdrop-filter: blur(14px); }
 .nav-wrap { display: flex; align-items: center; gap: 38px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 190px; }

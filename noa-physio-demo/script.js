@@ -66,7 +66,7 @@ form?.addEventListener('submit', (event) => {
   window.setTimeout(() => {
     submitButton.disabled = false;
     submitButton.textContent = 'שליחת פרטים';
-    status.textContent = 'תודה! הפרטים התקבלו ואחזור אליך בהקדם.';
+    status.textContent = 'זהו אתר דמו, ולכן הפרטים לא נשלחו.';
     form.reset();
   }, 650);
 });
