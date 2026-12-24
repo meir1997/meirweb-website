@@ -378,6 +378,9 @@ h2{font-weight:800;font-size:36px;}
 .contact-actions .btn{width:290px;min-height:60px;justify-content:center;}
 .contact-email{font-size:14.5px;color:var(--ink-68);}
 .contact-email a{color:var(--accent);font-weight:600;}
+.contact-tiktok{margin-top:14px;}
+.tiktok-link{white-space:nowrap;}
+.tiktok-icon{width:1em;height:1em;vertical-align:-.12em;margin-inline-end:5px;}
 
 /* ---------- Footer ---------- */
 .site-footer{border-top:1px solid var(--ink-08);padding:26px 0;}
